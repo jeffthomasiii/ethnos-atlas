@@ -1,0 +1,3 @@
+# Data schema
+
+src/data.js: genealogy (id, name, parent, ref, kind); peoples (id, name, category, aliases, ancestor, region, modern, context, refs, location, historySources, confidence); source registry (title, url). Parent IDs must resolve uniquely; same-name individuals may be separate records. Coordinates are approximate regional points, in [longitude, latitude], or null. Reference index derives from profiles. No direct link is invented for unresolved ancestry. Next phase: normalized claim-level records with evidence type, citation, reviewer, historical period, date, source language, and uncertainty.
