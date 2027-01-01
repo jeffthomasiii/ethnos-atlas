@@ -31,6 +31,14 @@ export const peoples=[
  P('arameans','Arameans','People',['Aram','Syrians'],'aram','Aram / Syria','Syria and adjoining areas (regional comparison)','Genesis lists Aram among Shem’s sons. The biblical Aramean designation is not identical to modern Syrian nationality.',['Genesis 10:22–23','Deuteronomy 26:5'],[37,35],['nations']),
  P('judahites','Judahites','Tribe',['Judah','Tribe of Judah'],'judah','Judah','Southern Levant (regional comparison)','Judah is a son of Jacob in the biblical genealogy. Tribal, kingdom and later Jewish identities should be distinguished.',['Genesis 29:35','Genesis 35:23','Joshua 15:1'],[35,31.7])
 ].sort((a,b)=>a.name.localeCompare(b.name));
+import {addFamilies} from './census.js';
+addFamilies(peoples,genealogy);
+for(const node of genealogy.filter(n=>n.parent==='canaan'&&n.kind==='people')){
+  peoples.push(P(node.id,node.name,'People',[],node.id,'Canaan','Levant · regional context',
+    'Listed among the peoples of Canaan in Genesis 10. The passage gives no modern ethnic identification.',
+    ['Genesis 10:15–18'],null,['nations']));
+}
+peoples.sort((a,b)=>a.name.localeCompare(b.name));
 export const tabs=[['peoples','Peoples'],['lineage','Lineage'],['atlas','Atlas'],['scripture','Scripture'],['compare','Compare']];
 export function ancestry(id){const path=[],seen=new Set();while(id&&!seen.has(id)){seen.add(id);const g=genealogy.find(n=>n.id===id);if(!g)break;path.unshift(g);id=g.parent;}return path;}
 export function scriptureLink(ref){return 'https://www.biblegateway.com/passage/?search='+encodeURIComponent(ref)+'&version=WEB';}

@@ -15,3 +15,8 @@ jobs:
           node-version: 22
       - run: npm test
       - run: node --check src/app.js && node --check sw.js
+      - name: Test responsive layouts in Chrome
+        run: |
+          npm install --no-save --ignore-scripts playwright-core@1.51.1
+          python3 -m http.server 8080 --bind 127.0.0.1 &
+          node tests/layout.mjs
